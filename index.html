@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITE-399</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <a href="#home" class="logo">Students Complaint & Feedback Management</a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Categories</a>
+            <a href="#submit">Submit</a>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <img src="ha.jpg" alt="Home Background" class="hero-img">
+        <div class="hero-content">
+            <h1>We Help Students Grow <span>And Resolve</span></h1>
+            <br>
+            <a href="#submit" class="btn btn-gold" onclick="setMode('complaint')">File a Complaint</a>
+            <a href="#submit" class="btn btn-white" onclick="setMode('feedback')">Give Feedback</a>
+        </div>
+    </header>
+
+    <section id="about" class="about-container">
+        <div class="about-text">
+            <h2>Your Voice <span>Matters</span></h2> 
+            <div class="gold-line"></div> 
+            <p>Our Student Complaint and Feedback Management is built on the fundamental belief that every voice matters. In a large academic environment, it is easy for individual concerns to feel lost in the noise, but we recognize that progress is driven by the diverse perspectives of our students. </p> 
+            <p>By ensuring that every voice is captured, tracked, and respected, we move beyond simple problem-solving and toward a culture of mutual respect and continuous growth.</p> <a href="#submit" class="btn btn-gold">Get Started</a> 
+        </div>
+        <div class="about-image">
+            <img src="talk.jpg" alt="Student Life">
+        </div>
+    </section>
+
+    <section id="services" class="services-section"> 
+        <h2>Categories</h2> 
+        <div class="gold-line" style="margin: 10px auto;">   
+        </div> 
+        <div class="grid"> 
+            <div class="service-card">
+                <span class="card-icon">🏢</span>
+                <h3>Rooms & Facilities</h3>
+                <p>Feedback / Report issues with AC, lighting, furniture, or classroom maintenance.</p> 
+            </div>
+
+        <div class="service-card">
+            <span class="card-icon">🍴</span>
+                <h3>Cafeteria</h3> 
+                <p>Feedback / Report issues on food quality, hygiene, and dining hall services.</p> 
+        </div>
+            <div class="service-card">
+                <span class="card-icon">🎓</span>
+                <h3>School Concern & Feedbacks</h3>
+                <p>General administrative issues, security, or student service feedback.</p> 
+            </div> 
+            <div class="service-card">
+                <span class="card-icon">💻</span> 
+                <h3>IT Concern & Feedbacks</h3> 
+                <p>Feedback / Report issues with the student portal, SIS, internet connection, or other technical problems. </p> 
+            </div>
+            </div>
+    </section>
+
+    <section id="submit" class="form-section">
+        <h2>Submit Your Complaint | Feedback</h2>
+        <div class="gold-line" style="margin: 10px auto;"></div>
+
+        <div class="toggle-group">
+            <div id="cToggle" class="toggle-btn active-comp" onclick="setMode('complaint')">FILE COMPLAINT</div>
+            <div id="fToggle" class="toggle-btn" onclick="setMode('feedback')">GIVE FEEDBACK</div>
+        </div>
+
+        <form class="feedback-form" id="mainForm">
+            <input type="hidden" id="submissionType" value="complaint">
+
+            <!-- Identity خيار -->
+            <label>Submission Type</label>
+            <div style="display:flex; gap:15px; margin-bottom:10px;">
+                <label>
+                    <input type="radio" name="identityType" value="anonymous" onclick="toggleIdentity()"> Anonymous
+                </label>
+                <label>
+                    <input type="radio" name="identityType" value="identified" checked onclick="toggleIdentity()"> With Student ID Number
+                </label>
+            </div>
+
+            <!-- Student Number -->
+            <div id="studentNumberField">
+                <label></label>
+                <input type="text" id="studentNumber" name="studentNumber"
+                       placeholder="e.g. 03-01-2526-12345"
+                       maxlength="20"
+                       pattern="[0-9]+"
+                       oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                       required>
+            </div>
+
+            <label>Categories</label>
+            <select name="category" required>
+                <option value="rooms">Rooms & Facilities</option>
+                <option value="cafeteria">Cafeteria</option>
+                <option value="school">School Concern & Feedbacks </option>
+                <option value="it">IT Concern & Feedbacks </option>
+            </select>
+
+            <label>Subject</label>
+            <input type="text" name="subject" placeholder=" " required>
+
+            <label>Details</label>
+            <textarea rows="5" id="detailText" name="details" placeholder="Describe the complaint..." required></textarea>
+
+            <button type="submit" class="submit-btn" id="submitBtn">SUBMIT</button>
+        </form>
+    </section>
+
+    <footer>
+    <div class="footer-container">
+        <div class="footer-about">
+            <h3>About This Website</h3>
+            <p>
+                This website provides a simple and organized way for students to submit complaints or feedback regarding classrooms, cafeteria, IT, and general school matters. It is designed to ensure that every student’s voice is heard and valued.
+            </p>
+        </div>
+
+        <div class="footer-members">
+            <h3>Website Creators</h3>
+            <ul>
+                <li><a href="https://xian401.github.io/Xian-Portfolio-/" target="_blank">Achera, Christian</a> <svg width="15" height="15" viewBox="0 0 24 24" style="vertical-align: text-bottom; margin-left: 2px;"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.06 14.86L6.4 12.3l1.41-1.41 3.12 3.12 6.72-6.72 1.41 1.41-8.13 8.16z" fill="#1DA1F2"/></svg></li>
+                <li><a href="https://nathanmontaniel.github.io/project/folio.html?fbclid=IwY2xjawQoiMdleHRuA2FlbQIxMABicmlkETE1QTR4cnVOOVUzZXJub242c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHlU58BId4eL9pkHN5rTBS1sqzYzIf4oXff6h18T-5vEvPHaOklKJvLSkNpae_aem_okoS-dtHrHTv9Xp0WrCyow" target="_blank">Montaniel, Nathan</a></li>
+                <li><a href="https://sevastianesuni.github.io/Suni-Sevastiane-F.-Portfolio/htmlXcss.html?fbclid=IwY2xjawQoYYVleHRuA2FlbQIxMABicmlkETFjZGVKUEt0M2p3aWNPb01tc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkL47wWqMljBX5kJ8e1-zaK1lV3M6Q3o9NE_gaItVpDXEuXLgZdnVgY3PdKb_aem_G9RXfXn4Hf6k-P1OxVCf_Q" target="_blank">Suni, Sevastiane</a></li>
+                <li><a href="https://xian401.github.io/JM-Gutierrez-Portfolio/" target="_blank">Gutierrez, Jomedes</a></li>
+                <li><a href="https://spiffy-liger-533c18.netlify.app/" target="_blank">Estrada, Juan</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        &copy; 2026 Student Complaint & Feedback Website | ITE-399
+    </div>
+</footer>
+
+    <script>
+        function setMode(mode) {
+            const cToggle = document.getElementById('cToggle');
+            const fToggle = document.getElementById('fToggle');
+            const typeInput = document.getElementById('submissionType');
+            const submitBtn = document.getElementById('submitBtn');
+            const detailText = document.getElementById('detailText');
+
+            if (mode === 'complaint') {
+                cToggle.className = 'toggle-btn active-comp';
+                fToggle.className = 'toggle-btn';
+                typeInput.value = 'complaint';
+                submitBtn.innerText = 'SUBMIT COMPLAINT';
+                submitBtn.style.background = '#d9534f';
+                detailText.placeholder = 'Describe the complaint in detail...';
+            } else {
+                fToggle.className = 'toggle-btn active-feed';
+                cToggle.className = 'toggle-btn';
+                typeInput.value = 'feedback';
+                submitBtn.innerText = 'SUBMIT FEEDBACK';
+                submitBtn.style.background = '#5cb85c';
+                detailText.placeholder = 'Share your feedback or suggestions...';
+            }
+        }
+
+        function toggleIdentity() {
+            const identityType = document.querySelector('input[name="identityType"]:checked').value;
+            const studentField = document.getElementById('studentNumberField');
+            const studentInput = document.getElementById('studentNumber');
+
+            if (identityType === 'anonymous') {
+                studentField.style.display = 'none';
+                studentInput.required = false;
+                studentInput.value = '';
+            } else {
+                studentField.style.display = 'block';
+                studentInput.required = true;
+            }
+        }
+
+        document.getElementById('mainForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const type = document.getElementById('submissionType').value;
+            const identityType = document.querySelector('input[name="identityType"]:checked').value;
+            const studentNumber = document.getElementById('studentNumber').value;
+
+            let message = 'Success! Your ' + type + ' has been submitted.\n';
+
+            if (identityType === 'anonymous') {
+                message += 'Submitted as: Anonymous';
+            } else {
+                message += 'Student Number: ' + studentNumber;
+            }
+
+            alert(message);
+        });
+    </script>
+
+</body>
+</html>
